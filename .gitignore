@@ -1,0 +1,8 @@
+# Generated output (created in the working dir at runtime, not part of the skill)
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
