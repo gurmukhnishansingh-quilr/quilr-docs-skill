@@ -49,11 +49,12 @@ e.g. `/quilr-doc Splunk SIEM Integration Guide`
 
 ## Requirements
 
-- Python 3 with `fpdf2` and `Pillow`:
+- Python 3. The PDF template **auto-installs** its dependencies (`fpdf2`, `Pillow`)
+  on first run if they're missing — no manual setup needed. To install them ahead of
+  time anyway:
   ```
   pip install fpdf2 Pillow
   ```
-  The skill will offer to install these if they're missing.
 
 ## How it works
 

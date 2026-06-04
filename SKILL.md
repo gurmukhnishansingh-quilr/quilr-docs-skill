@@ -31,7 +31,7 @@ All required assets are **bundled with this skill** in the `assets/` directory n
 
 The template loads the logo from `QuilrIcons/logo_128x128.png` relative to the script, so keep that folder layout intact.
 
-If the assets already exist in the working directory, reuse them. Install the Python dependencies `fpdf2` and `Pillow` if they are not already present.
+If the assets already exist in the working directory, reuse them. The PDF template auto-installs its Python dependencies (`fpdf2`, `Pillow`) on first run if they are missing, so no manual `pip install` step is required.
 
 ### Document Structure
 
@@ -88,4 +88,4 @@ pdf.ln(N)                         - Add N mm vertical spacing
 - Screenshot images must exist in the working directory to be embedded
 - Keep code blocks concise to avoid overflow
 - Table `col_widths` must sum to exactly 174
-- Python dependencies needed: `fpdf2`, `Pillow` — install if not present
+- Python dependencies needed: `fpdf2`, `Pillow` — the template auto-installs them on first run if missing

@@ -10,8 +10,25 @@ Usage:
 """
 
 import os
-from fpdf import FPDF
-from PIL import Image
+import importlib
+import subprocess
+import sys
+
+
+def _ensure(module, package=None):
+    """Import a module, pip-installing its package first if it's missing."""
+    try:
+        return importlib.import_module(module)
+    except ImportError:
+        package = package or module
+        print(f"Installing missing dependency: {package} ...")
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", package])
+        return importlib.import_module(module)
+
+
+# Auto-install dependencies if they aren't already present.
+FPDF = _ensure("fpdf", "fpdf2").FPDF
+Image = _ensure("PIL.Image", "Pillow")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO_PATH = os.path.join(BASE_DIR, "QuilrIcons", "logo_128x128.png")
